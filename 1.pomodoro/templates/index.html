@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ポモドーロタイマー</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="header__title">ポモドーロタイマー</h1>
+    </header>
+
+    <main class="main">
+      <!-- タイマーセクション -->
+      <section class="timer-section">
+        <div class="timer-mode" id="timer-mode">作業中</div>
+
+        <div class="timer-ring-wrapper">
+          <svg class="timer-ring" viewBox="0 0 200 200">
+            <circle
+              class="timer-ring__track"
+              cx="100" cy="100" r="90"
+              fill="none"
+              stroke="#e0e0e0"
+              stroke-width="8"
+            />
+            <circle
+              class="timer-ring__progress"
+              id="timer-ring-progress"
+              cx="100" cy="100" r="90"
+              fill="none"
+              stroke="#e74c3c"
+              stroke-width="8"
+              stroke-linecap="round"
+              stroke-dasharray="565.49"
+              stroke-dashoffset="0"
+              transform="rotate(-90 100 100)"
+            />
+          </svg>
+          <div class="timer-display" id="timer-display">25:00</div>
+        </div>
+
+        <!-- 操作ボタン -->
+        <div class="timer-controls">
+          <button class="btn btn--start" id="btn-start" type="button">開始</button>
+          <button class="btn btn--pause" id="btn-pause" type="button" disabled>一時停止</button>
+          <button class="btn btn--reset" id="btn-reset" type="button">リセット</button>
+        </div>
+      </section>
+
+      <!-- 今日の進捗カード -->
+      <section class="progress-card">
+        <h2 class="progress-card__title">今日の進捗</h2>
+        <div class="progress-card__stats">
+          <div class="stat">
+            <span class="stat__value" id="stat-sessions">0</span>
+            <span class="stat__label">完了セッション</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value" id="stat-focus-time">0分</span>
+            <span class="stat__label">累計集中時間</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
